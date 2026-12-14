@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Init once per git project, then mine in background. Safe to run on every session start.
+# Prints a status line: plain text.
+command -v mempalace >/dev/null || exit 0
+harness=claude
+dir="${CLAUDE_PROJECT_DIR:-$PWD}"
+[ -d "$dir/.git" ] || exit 0
+if [ -f "$dir/mempalace.yaml" ]; then
+  mempalace mine "$dir" --background >/dev/null 2>&1
+else
+  mempalace init "$dir" --yes --auto-mine >/dev/null 2>&1 &
+fi
+project=$(basename "$dir" | tr '[:upper:]' '[:lower:]')
+msg="MemPalace active. Identity: $(hostname):$harness:$project. For past work or decisions, search MemPalace first."
+echo "$msg"
+exit 0

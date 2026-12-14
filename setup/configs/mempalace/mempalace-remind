@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# One-line reminder added to the context of every Claude prompt.
+echo "For past work or decisions, search MemPalace first."
+exit 0

@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Set up a Mac (new or already in use). Safe to run many times. Usage: ./init-mac.sh
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+FAIL=()
+
+say()  { echo "▶ $*"; }
+ok()   { echo "  ✓ $*"; }
+run()  { "$@" || { echo "  ✗ Failed: $*"; FAIL+=("$*"); }; }
+formula() { say "$1"; brew list --formula "$1" >/dev/null 2>&1 && ok "already installed" || run brew install "$1"; }
+
+say "Homebrew"
+command -v brew >/dev/null && ok "already installed" || run /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+export PATH="$HOME/.local/bin:$PATH"
+
+say "uv"
+command -v uv >/dev/null && ok "already installed" || { run sh -c "curl -LsSf https://astral.sh/uv/install.sh | sh"; run uv tool update-shell; }
+
+say "nvm"
+[ -s "$HOME/.nvm/nvm.sh" ] && ok "already installed" || { touch ~/.zshrc; run bash -c "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash"; }
+
+say "node (LTS)"
+export NVM_DIR="$HOME/.nvm"
+set +u; . "$NVM_DIR/nvm.sh"; set -u   # nvm does not work with "set -u"
+command -v node >/dev/null && ok "already installed" || { run nvm install --lts; run nvm alias default 'lts/*'; }
+
+for F in jq starship; do formula "$F"; done
+
+say "python 3.12"
+run uv python install 3.12
+
+say "mempalace"
+uv tool list | grep -q '^mempalace ' && ok "already installed" || run uv tool install mempalace
+say "mempalace skills"
+[ -d ~/.claude/skills/mempalace ] && ok "already installed" || run npx skills add MemPalace/mempalace
+
+say "mempalace config (rules, hooks, MCP, git ignore)"
+run bash "$ROOT/scripts/init-mempalace.sh"
+
+say "coding style rule (Claude)"
+run bash "$ROOT/scripts/init-rules.sh"
+
+say "load env.zsh in ~/.zshrc"
+SOURCE_LINE="source \"$ROOT/scripts/env.zsh\""
+touch ~/.zshrc
+grep -qxF "$SOURCE_LINE" ~/.zshrc && ok "already added" || { echo "$SOURCE_LINE" >> ~/.zshrc; ok "added"; }
+
+echo
+if [ ${#FAIL[@]} -eq 0 ]; then echo "OK: Mac is ready. Restart Claude Code and the terminal."
+else echo "NOT OK: ${#FAIL[@]} problem(s)."; printf ' - %s\n' "${FAIL[@]}"; fi
