@@ -8,6 +8,7 @@ say()  { echo "▶ $*"; }
 ok()   { echo "  ✓ $*"; }
 run()  { "$@" || { echo "  ✗ Failed: $*"; FAIL+=("$*"); }; }
 formula() { say "$1"; brew list --formula "$1" >/dev/null 2>&1 && ok "already installed" || run brew install "$1"; }
+cask()    { say "$1"; brew list --cask "$1"    >/dev/null 2>&1 && ok "already installed" || run brew install --cask "$1"; }
 
 say "Homebrew"
 command -v brew >/dev/null && ok "already installed" || run /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -26,6 +27,14 @@ set +u; . "$NVM_DIR/nvm.sh"; set -u   # nvm does not work with "set -u"
 command -v node >/dev/null && ok "already installed" || { run nvm install --lts; run nvm alias default 'lts/*'; }
 
 for F in jq starship; do formula "$F"; done
+cask antigravity
+
+# Kali-style tools that Homebrew supports. Kali-only tools are not on Homebrew.
+for F in nmap masscan zmap netcat socat tcpdump wireshark sslscan testssl \
+  hydra medusa john-jumbo hashcat crunch fcrackzip aircrack-ng bettercap ettercap \
+  sqlmap nikto gobuster ffuf nuclei amass subfinder httpx theharvester \
+  binwalk foremost radare2 ghidra exploitdb; do formula "$F"; done
+for C in wireshark-app burp-suite zap metasploit mitmproxy; do cask "$C"; done
 
 say "python 3.12"
 run uv python install 3.12
