@@ -29,6 +29,14 @@ command -v node >/dev/null && ok "already installed" || { run nvm install --lts;
 say "brew bundle"
 run brew bundle --file "$ROOT/Brewfile"
 
+say "ollama models (only if RAM is 8 GB or more)"
+if [ "$(( $(sysctl -n hw.memsize) / 1073741824 ))" -ge 8 ]; then
+  (pgrep -x ollama >/dev/null || (ollama serve >/dev/null 2>&1 &); sleep 3)
+  for M in nchapman/dolphin3.0-llama3:3b iamherebefore/anything-2:4b-lite llama3.2:3b qwen2.5-coder:3b gemma3:1b qwen3.5:4b; do
+    ollama list | grep -q "^$M " && ok "$M already installed" || run ollama pull "$M"
+  done
+else ok "skipped: less than 8 GB RAM"; fi
+
 # Kali-style tools that Homebrew supports. Kali-only tools are not on Homebrew.
 for F in nmap masscan zmap netcat socat tcpdump wireshark sslscan testssl \
   hydra medusa john-jumbo hashcat crunch fcrackzip aircrack-ng bettercap ettercap \
