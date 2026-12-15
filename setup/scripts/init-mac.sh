@@ -26,8 +26,8 @@ export NVM_DIR="$HOME/.nvm"
 set +u; . "$NVM_DIR/nvm.sh"; set -u   # nvm does not work with "set -u"
 command -v node >/dev/null && ok "already installed" || { run nvm install --lts; run nvm alias default 'lts/*'; }
 
-for F in jq starship duti; do formula "$F"; done
-cask antigravity
+say "brew bundle"
+run brew bundle --file "$ROOT/Brewfile"
 
 # Kali-style tools that Homebrew supports. Kali-only tools are not on Homebrew.
 for F in nmap masscan zmap netcat socat tcpdump wireshark sslscan testssl \

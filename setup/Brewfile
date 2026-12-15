@@ -1,0 +1,11 @@
+brew "jq"
+brew "starship"
+brew "duti"
+brew "ollama"
+
+cask "android-platform-tools"
+cask "firefox"
+cask "google-chrome"
+cask "cursor"
+cask "antigravity"
+cask "herdr-app"

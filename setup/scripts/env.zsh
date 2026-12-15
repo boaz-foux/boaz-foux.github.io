@@ -27,3 +27,18 @@ autoload -U add-zsh-hook && add-zsh-hook chpwd auto_venv && auto_venv
 say() { echo "▶ $*"; }
 ok()  { echo "  ✓ $*"; }
 bad() { echo "  ✗ $*"; }
+
+ENV_TMP="${0:A:h:h}/.tmp"
+
+# Open a new Chrome with a debug port. Chrome 136+ needs a non-default profile.
+chrome_debug() {
+  open -n -a "Google Chrome" --args --remote-debugging-port=9222 --user-data-dir="$ENV_TMP/chrome-debug"
+}
+
+# Open a new Chrome with web security off. Use it for local tests only.
+chrome_insecure() {
+  open -n -a "Google Chrome" --args --disable-site-isolation-trials --disable-web-security --user-data-dir="$ENV_TMP/chrome-insecure"
+}
+
+alias CHROME_DEBUG=chrome_debug
+alias CHROME_INSECURE=chrome_insecure
