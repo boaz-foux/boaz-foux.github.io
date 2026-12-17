@@ -37,6 +37,14 @@ if [ "$(( $(sysctl -n hw.memsize) / 1073741824 ))" -ge 8 ]; then
   done
 else ok "skipped: less than 8 GB RAM"; fi
 
+say "deepseek-r1 (each size is added when RAM is above its limit)"
+GB=$(( $(sysctl -n hw.memsize) / 1073741824 ))
+for T in 6:1.5b 8:7b 16:14b 32:32b 64:70b; do
+  [ "$GB" -gt "${T%%:*}" ] || continue
+  M="deepseek-r1:${T##*:}"
+  ollama list | grep -q "^$M " && ok "$M already installed" || run ollama pull "$M"
+done
+
 # Kali-style tools that Homebrew supports. Kali-only tools are not on Homebrew.
 for F in nmap masscan zmap netcat socat tcpdump wireshark sslscan testssl \
   hydra medusa john-jumbo hashcat crunch fcrackzip aircrack-ng bettercap ettercap \
