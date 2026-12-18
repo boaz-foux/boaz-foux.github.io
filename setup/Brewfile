@@ -1,11 +1,9 @@
 brew "jq"
 brew "starship"
 brew "duti"
-brew "ollama"
+tap "jundot/omlx", "https://github.com/jundot/omlx"
+brew "jundot/omlx/omlx"
 
 cask "android-platform-tools"
-cask "firefox"
-cask "google-chrome"
-cask "cursor"
 cask "antigravity"
 cask "herdr-app"

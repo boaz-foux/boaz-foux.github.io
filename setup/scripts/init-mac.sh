@@ -29,20 +29,23 @@ command -v node >/dev/null && ok "already installed" || { run nvm install --lts;
 say "brew bundle"
 run brew bundle --file "$ROOT/Brewfile"
 
-say "ollama models (only if RAM is 8 GB or more)"
+say "hf (Hugging Face CLI)"
+command -v hf >/dev/null && ok "already installed" || run uv tool install huggingface_hub
+pull() { [ -d ~/.omlx/models/"$1" ] && ok "$1 already installed" || run hf download "$1" --local-dir ~/.omlx/models/"$1"; }
+
+say "omlx models (only if RAM is 8 GB or more)"
 if [ "$(( $(sysctl -n hw.memsize) / 1073741824 ))" -ge 8 ]; then
-  (pgrep -x ollama >/dev/null || (ollama serve >/dev/null 2>&1 &); sleep 3)
-  for M in nchapman/dolphin3.0-llama3:3b iamherebefore/anything-2:4b-lite llama3.2:3b qwen2.5-coder:3b gemma3:1b qwen3.5:4b; do
-    ollama list | grep -q "^$M " && ok "$M already installed" || run ollama pull "$M"
+  for M in dolphin3.0-llama3.2-3B-4Bit Llama-3.2-3B-Instruct-4bit Qwen2.5-Coder-3B-Instruct-4bit gemma-3-1b-it-4bit Qwen3.5-4B-4bit; do
+    pull "mlx-community/$M"
   done
 else ok "skipped: less than 8 GB RAM"; fi
 
 say "deepseek-r1 (only the largest size that fits in RAM)"
 GB=$(( $(sysctl -n hw.memsize) / 1073741824 )); M=""
-for T in 6:1.5b 8:7b 16:14b 32:32b 64:70b; do
-  [ "$GB" -gt "${T%%:*}" ] && M="deepseek-r1:${T##*:}"
+for T in 6:Qwen-1.5B 8:Qwen-7B 16:Qwen-14B 32:Qwen-32B 64:Llama-70B; do
+  [ "$GB" -gt "${T%%:*}" ] && M="mlx-community/DeepSeek-R1-Distill-${T#*:}-4bit"
 done
-[ -z "$M" ] && ok "skipped: 6 GB RAM or less" || { ollama list | grep -q "^$M " && ok "$M already installed" || run ollama pull "$M"; }
+[ -z "$M" ] && ok "skipped: 6 GB RAM or less" || pull "$M"
 
 # Kali-style tools that Homebrew supports. Kali-only tools are not on Homebrew.
 for F in nmap masscan zmap netcat socat tcpdump wireshark sslscan testssl \
