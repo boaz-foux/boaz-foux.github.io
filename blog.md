@@ -2,6 +2,7 @@
 layout: default
 title: Blog
 permalink: /blog/
+noindex: true
 ---
 
 <section class="space-y-8">
