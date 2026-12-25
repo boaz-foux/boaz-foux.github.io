@@ -8,22 +8,140 @@ body {
 }
 
 body {
-    background-color: #000000;
-    color: #d1d5db;
+    position: relative;
+    background-color: #05070e;
+    color: #cbd5e1;
     background-image:
-        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.03) 0%, transparent 50%),
-        radial-gradient(circle at 80% 100%, rgba(255, 0, 127, 0.02) 0%, transparent 40%);
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgb(0 240 255 / 12%) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 88% 92%, rgb(255 0 127 / 9%) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 40% at 8% 55%, rgb(168 85 247 / 7%) 0%, transparent 65%);
     background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle blueprint grid behind content */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgb(0 240 255 / 3.5%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(0 240 255 / 3.5%) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 25%, #000 35%, transparent 100%);
+}
+
+/* Refined typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+p,
+li {
+    text-wrap: pretty;
+}
+
+section[id] {
+    scroll-margin-top: 6rem;
 }
 
 img {
     max-width: min(100%, 100vw);
 }
 
+/* Clipped cyberpunk panels with layered depth & crisp top highlight */
 .cyber-clip {
-    clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 }
 
+.cyber-clip-sm {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.cyber-panel {
+    position: relative;
+    background: linear-gradient(155deg, rgb(18 28 48 / 92%) 0%, rgb(10 15 28 / 94%) 100%);
+    border: 1px solid rgb(0 240 255 / 22%);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 6%),
+        0 18px 40px -24px rgb(0 0 0 / 85%),
+        0 0 24px -10px rgb(0 240 255 / 18%);
+    backdrop-filter: blur(12px);
+    transition: border-color 220ms var(--ease-out), box-shadow 260ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.cyber-panel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, rgb(0 240 255 / 55%), rgb(0 240 255 / 10%) 35%, transparent 70%);
+    pointer-events: none;
+}
+
+.cyber-panel-pink {
+    border-color: rgb(255 0 127 / 42%);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 6%),
+        0 20px 44px -22px rgb(0 0 0 / 90%),
+        0 0 32px -10px rgb(255 0 127 / 24%);
+}
+
+.cyber-panel-pink::after {
+    background: linear-gradient(90deg, rgb(255 0 127 / 65%), rgb(0 240 255 / 45%) 50%, transparent 100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cyber-panel-interactive:hover {
+        border-color: rgb(0 240 255 / 48%);
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 9%),
+            0 22px 46px -22px rgb(0 0 0 / 90%),
+            0 0 28px -8px rgb(0 240 255 / 28%);
+    }
+}
+
+/* Corner reticle accents on hero avatar */
+.avatar-reticle {
+    position: relative;
+}
+
+.avatar-reticle::before,
+.avatar-reticle::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    border-color: #00f0ff;
+    opacity: 0.75;
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.avatar-reticle::before {
+    top: -8px;
+    left: -8px;
+    border-top: 2px solid #00f0ff;
+    border-left: 2px solid #00f0ff;
+}
+
+.avatar-reticle::after {
+    right: -8px;
+    bottom: -8px;
+    border-right: 2px solid #ff007f;
+    border-bottom: 2px solid #ff007f;
+}
+
+/* Subtle CRT scanline overlay */
 .scanline::before {
     content: "";
     pointer-events: none;
@@ -32,13 +150,13 @@ img {
     z-index: 60;
     background: linear-gradient(
         to bottom,
-        rgba(0, 0, 0, 0) 0%,
-        rgba(0, 0, 0, 0) 75%,
-        rgba(0, 0, 0, 0.18) 75%,
-        rgba(0, 0, 0, 0.18) 100%
+        rgb(0 0 0 / 0%) 0%,
+        rgb(0 0 0 / 0%) 76%,
+        rgb(0 0 0 / 11%) 76%,
+        rgb(0 0 0 / 11%) 100%
     );
     background-size: 100% 4px;
-    animation: scanline-drift 0.32s linear infinite;
+    animation: scanline-drift 0.36s linear infinite;
 }
 
 .scanline::after {
@@ -50,14 +168,14 @@ img {
     background: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(0, 240, 255, 0.07) 46%,
-        rgba(255, 255, 255, 0.1) 50%,
-        rgba(0, 240, 255, 0.07) 54%,
+        rgb(0 240 255 / 4%) 46%,
+        rgb(255 255 255 / 6%) 50%,
+        rgb(0 240 255 / 4%) 54%,
         transparent 100%
     );
-    background-size: 100% 32vh;
+    background-size: 100% 28vh;
     background-repeat: no-repeat;
-    animation: scanline-sweep 2.2s linear infinite;
+    animation: scanline-sweep 3.6s linear infinite;
 }
 
 @keyframes scanline-drift {
@@ -68,7 +186,7 @@ img {
 
 @keyframes scanline-sweep {
     from {
-        background-position: 0 -32vh;
+        background-position: 0 -28vh;
     }
 
     to {
@@ -76,19 +194,200 @@ img {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .scanline::before,
-    .scanline::after {
-        animation: none;
+/* Native scroll-driven progress bar along sticky header */
+.scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #00f0ff 0%, #a855f7 52%, #ff007f 100%);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        @keyframes grow-scroll-progress {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        .scroll-progress {
+            animation: grow-scroll-progress auto linear;
+            animation-timeline: scroll(root);
+        }
     }
 }
 
+/* Hero status dot */
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: #05070e;
+    box-shadow: 0 0 0 0 rgb(5 7 14 / 65%);
+    animation: status-pulse 2.2s ease-out infinite;
+}
+
+@keyframes status-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgb(5 7 14 / 65%);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgb(5 7 14 / 0%);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgb(5 7 14 / 0%);
+    }
+}
+
+/* Skill tags */
+.skill-tag {
+    transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .skill-tag:hover {
+        border-color: rgb(0 240 255 / 75%);
+        background-color: rgb(0 240 255 / 16%);
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+}
+
+/* CTA button micro-interactions */
+.cyber-btn {
+    transition: transform 150ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.cyber-btn:active {
+    transform: scale(0.97);
+}
+
+.cyber-btn-primary {
+    background-color: #ff007f;
+    color: #ffffff;
+    box-shadow: 0 0 22px -6px rgb(255 0 127 / 70%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cyber-btn-primary:hover {
+        background-color: #ff1e8f;
+        box-shadow: 0 0 28px -4px rgb(255 0 127 / 85%);
+    }
+}
+
+.cyber-btn-secondary {
+    border: 1px solid rgb(0 240 255 / 55%);
+    color: #00f0ff;
+    background-color: rgb(0 240 255 / 4%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cyber-btn-secondary:hover {
+        border-color: #00f0ff;
+        background-color: rgb(0 240 255 / 12%);
+        box-shadow: 0 0 22px -8px rgb(0 240 255 / 70%);
+    }
+}
+
+/* Vertical cyber timeline rail for Work Experience */
+@media (min-width: 768px) {
+    .experience-timeline {
+        position: relative;
+        padding-left: 2rem;
+    }
+
+    .experience-timeline::before {
+        content: "";
+        position: absolute;
+        top: 0.75rem;
+        bottom: 0.75rem;
+        left: 0.45rem;
+        width: 1px;
+        background: linear-gradient(180deg, #00f0ff 0%, rgb(168 85 247 / 65%) 50%, rgb(255 0 127 / 45%) 100%);
+    }
+
+    .timeline-node {
+        position: relative;
+    }
+
+    .timeline-node::before {
+        content: "";
+        position: absolute;
+        top: 2rem;
+        left: -2rem;
+        width: 11px;
+        height: 11px;
+        border: 2px solid #00f0ff;
+        background-color: #05070e;
+        transform: translateX(-0.5px) rotate(45deg);
+        box-shadow: 0 0 12px rgb(0 240 255 / 65%);
+        z-index: 2;
+    }
+
+    .timeline-node-active::before {
+        border-color: #ff007f;
+        background-color: #ff007f;
+        box-shadow: 0 0 14px rgb(255 0 127 / 85%);
+    }
+}
+
+/* Smooth modern <details> accordions */
 details summary::-webkit-details-marker {
     display: none;
 }
 
 details summary {
     list-style: none;
+}
+
+details summary:focus-visible {
+    outline: 2px solid #00f0ff;
+    outline-offset: -2px;
+}
+
+.engagement-item {
+    border: 1px solid rgb(255 255 255 / 9%);
+    background-color: rgb(5 7 14 / 72%);
+    transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.engagement-item:hover {
+    border-color: rgb(0 240 255 / 32%);
+}
+
+.engagement-item[open] {
+    border-color: rgb(0 240 255 / 48%);
+    background-color: rgb(10 16 30 / 88%);
+}
+
+details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+}
+
+details:not([open])::details-content {
+    block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.26s;
+        transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+        transition-behavior: allow-discrete;
+    }
 }
 
 .arrow-icon {
@@ -98,10 +397,27 @@ details summary {
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
     transform: rotate(-45deg);
-    transition: transform 0.15s ease, color 0.15s ease;
+    transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
 }
 
 details[open] summary .arrow-icon {
     transform: rotate(45deg);
     color: #ff007f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scanline::before,
+    .scanline::after,
+    .status-dot {
+        animation: none;
+    }
+
+    .cyber-btn:active,
+    .skill-tag:hover {
+        transform: none;
+    }
+
+    .arrow-icon {
+        transition-duration: 0.01ms;
+    }
 }
