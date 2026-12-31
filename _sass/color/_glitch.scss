@@ -1,19 +1,20 @@
 .glitch-link {
     position: relative;
     display: inline-block;
-    transition: color 0.1s ease;
+    transition: color 150ms var(--ease-out), transform 140ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .glitch-link::before,
 .glitch-link::after {
     content: attr(data-text);
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     opacity: 0;
     pointer-events: none;
+    white-space: nowrap;
 }
 
 .glitch-link::before {
@@ -27,32 +28,39 @@
 }
 
 .glitch-link.is-glitching {
-    animation: glitch-text 0.2s infinite linear alternate-reverse;
+    animation: glitch-text 0.22s infinite linear alternate-reverse;
 }
 
 .glitch-link.is-glitching::before {
-    opacity: 1;
+    opacity: 0.95;
     animation: glitch-anim-1 0.2s infinite linear alternate-reverse;
 }
 
 .glitch-link.is-glitching::after {
-    opacity: 1;
+    opacity: 0.95;
     animation: glitch-anim-2 0.2s infinite linear alternate-reverse;
 }
 
-.glitch-link:hover::before {
-    opacity: 0.9;
-    animation: glitch-anim-1 0.25s infinite linear alternate-reverse;
+@media (hover: hover) and (pointer: fine) {
+    .glitch-link:hover::before {
+        opacity: 0.9;
+        animation: glitch-anim-1 0.24s infinite linear alternate-reverse;
+    }
+
+    .glitch-link:hover::after {
+        opacity: 0.9;
+        animation: glitch-anim-2 0.24s infinite linear alternate-reverse;
+    }
 }
 
-.glitch-link:hover::after {
-    opacity: 0.9;
-    animation: glitch-anim-2 0.25s infinite linear alternate-reverse;
+.glitch-link:focus-visible {
+    outline: 2px solid #00f0ff;
+    outline-offset: 4px;
 }
 
 .glitch-link:active {
-    transform: scale(0.95) skewX(-10deg);
-    filter: drop-shadow(0 0 8px #ff007f);
+    transform: scale(0.96) skewX(-8deg);
+    filter: drop-shadow(0 0 10px rgb(255 0 127 / 75%));
 }
 
 .glitch-link:active::before {
@@ -63,6 +71,52 @@
 .glitch-link:active::after {
     opacity: 1;
     animation: glitch-hard-2 0.08s infinite linear;
+}
+
+.glitch-heading {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-heading::before,
+.glitch-heading::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.glitch-heading::before {
+    color: #00f0ff;
+    text-shadow: -2px 0 #00f0ff;
+}
+
+.glitch-heading::after {
+    color: #ff007f;
+    text-shadow: 2px 0 #ff007f;
+}
+
+.glitch-heading.is-glitching::before {
+    opacity: 0.85;
+    animation: glitch-anim-1 0.2s infinite linear alternate-reverse;
+}
+
+.glitch-heading.is-glitching::after {
+    opacity: 0.85;
+    animation: glitch-anim-2 0.2s infinite linear alternate-reverse;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .glitch-heading:hover::before {
+        opacity: 0.7;
+        animation: glitch-anim-1 0.28s infinite linear alternate-reverse;
+    }
+
+    .glitch-heading:hover::after {
+        opacity: 0.7;
+        animation: glitch-anim-2 0.28s infinite linear alternate-reverse;
+    }
 }
 
 @keyframes glitch-anim-1 {
@@ -101,4 +155,26 @@
     0% { clip-path: inset(80% 0 0% 0); transform: translate(6px, -3px); }
     50% { clip-path: inset(10% 0 60% 0); transform: translate(-6px, 3px); }
     100% { clip-path: inset(40% 0 20% 0); transform: translate(5px, -2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glitch-link.is-glitching,
+    .glitch-link.is-glitching::before,
+    .glitch-link.is-glitching::after,
+    .glitch-link:hover::before,
+    .glitch-link:hover::after,
+    .glitch-link:active::before,
+    .glitch-link:active::after,
+    .glitch-heading.is-glitching::before,
+    .glitch-heading.is-glitching::after,
+    .glitch-heading:hover::before,
+    .glitch-heading:hover::after {
+        animation: none;
+        opacity: 0;
+        transform: none;
+    }
+
+    .glitch-link:active {
+        transform: none;
+    }
 }

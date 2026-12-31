@@ -1,30 +1,44 @@
-$black: #000000;
-$white-smoke: #d1d5db;
-$white: #e5e7eb;
+$black: #05070e;
+$surface: #0d1424;
+$surface-elevated: #121c30;
+$white-smoke: #cbd5e1;
+$white: #f1f5f9;
 $bright: #ffffff;
 
 $aqua: #00f0ff;
 $bright-aqua: #67f7ff;
 $pink: #ff007f;
 $bright-pink: #ff4da6;
-$background: #030509;
-$bright-background: #030509;
+$purple: #a855f7;
+$background: #05070e;
+$bright-background: #05070e;
 
 @mixin basic-colors {
-    --basic-black:#{$black};
-    --basic-bright:#{$white};
-    --basic-white:#{$white-smoke};
-    --basic-pink:#{$bright-pink};
-    --basic-aqua:#{$bright-aqua};
-    --basic-background:#{$background};
+    --basic-black: #{$black};
+    --basic-surface: #{$surface};
+    --basic-surface-elevated: #{$surface-elevated};
+    --basic-bright: #{$white};
+    --basic-white: #{$white-smoke};
+    --basic-pink: #{$bright-pink};
+    --basic-aqua: #{$bright-aqua};
+    --basic-purple: #{$purple};
+    --basic-background: #{$background};
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @mixin dark-colors {
-    --basic-bright:#{$bright};
-    --basic-white:#{$white};
-    --basic-pink:#{$pink};
-    --basic-aqua:#{$aqua};
-    --basic-background:#{$bright-background};
+    --basic-bright: #{$bright};
+    --basic-white: #{$white};
+    --basic-pink: #{$pink};
+    --basic-aqua: #{$aqua};
+    --basic-background: #{$bright-background};
+}
+
+html {
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(0 240 255 / 45%) $black;
 }
 
 html,
@@ -36,7 +50,7 @@ body {
     }
 
     @media (prefers-color-scheme: dark) {
-        &:not([theme='light']) {
+        &:not([theme="light"]) {
             @include dark-colors;
         }
     }

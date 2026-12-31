@@ -15,3 +15,6 @@ sass:
 include:
   - assets
   - _posts
+exclude:
+  - tailwind.config.js
+  - css/tailwind-input.css

@@ -1,12 +1,13 @@
 ---
 layout: default
+noindex: true
 ---
-<article class="bg-cyber-card border border-cyber-cyan/30 p-8 cyber-clip shadow-neon-cyan space-y-4">
+<article class="cyber-panel p-8 md:p-10 cyber-clip space-y-5">
   <h1 class="font-orbitron text-3xl font-bold text-cyber-cyan uppercase tracking-wider">{{ page.title }}</h1>
-  <p class="text-xs text-gray-400 font-mono">
+  <p class="text-xs text-slate-400 font-mono">
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
   </p>
-  <div class="text-gray-300 leading-relaxed space-y-4">
+  <div class="text-slate-300 leading-relaxed space-y-4">
     {{ content }}
   </div>
 </article>
